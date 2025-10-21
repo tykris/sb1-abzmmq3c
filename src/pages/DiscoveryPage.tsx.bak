@@ -1,0 +1,523 @@
+import React, { useState, useEffect, lazy, Suspense } from 'react';
+import { Sparkles, Brain, ChevronDown, ArrowRight, TrendingUp, Users, Globe, Filter, Sliders } from 'lucide-react';
+import { StyleAssistant } from '../components/StyleAssistant';
+import { AIRecommendationEngine } from '../components/AIRecommendationEngine';
+import { DiscoveryModeSelector } from '../components/DiscoveryModeSelector';
+import { useInteractionTracker } from '../hooks/useInteractionTracker';
+import { PageHeader } from '../components/PageHeader';
+import { Navigation } from '../components/Navigation';
+import { SwipeableCard } from '../components/SwipeableCard';
+import { PullToRefresh } from '../components/PullToRefresh';
+import { FloatingActionMenu } from '../components/FloatingActionMenu';
+import { SearchHeader } from '../components/SearchHeader';
+import { POVStories } from '../components/POVStories';
+import { FeedSidebar } from '../components/FeedSidebar';
+import {
+  VerticalFolderCard,
+  VerticalPOVCard,
+  VerticalHighlightCard,
+  VerticalShoppableCard,
+  VerticalConversationCard,
+  VerticalReviewCard,
+  VerticalCloneCard
+} from '../components/VerticalFeedCardsEnhanced';
+import {
+  EventCard,
+  RecipeCard,
+  TravelCard,
+  WellnessCard,
+  MediaCard,
+  LocalCard,
+  ChallengeCard,
+  TransformationCard,
+  CollabCard,
+  CulturalCard
+} from '../components/ContentTypeCards';
+import type { FeedContentItem } from '../components/TasteFeedContentEnhanced';
+
+interface DiscoveryPageProps {
+  onPageChange?: (page: string) => void;
+}
+
+export const DiscoveryPage: React.FC<DiscoveryPageProps> = ({ onPageChange }) => {
+  const [showStyleAssistant, setShowStyleAssistant] = useState(false);
+  const [showAIEngine, setShowAIEngine] = useState(false);
+  const [activeFilter, setActiveFilter] = useState<'all' | 'trending' | 'people' | 'cultural'>('all');
+  const [showScrollHint, setShowScrollHint] = useState(true);
+  const [feedAnimationKey, setFeedAnimationKey] = useState(0);
+  const [showDiscoveryModes, setShowDiscoveryModes] = useState(false);
+
+  const { trackInteraction } = useInteractionTracker();
+
+  // Discovery content with same structure as HomePage - enhanced content types
+  const [discoveryContent] = useState<FeedContentItem[]>([
+    {
+      id: 'discovery_pov_1',
+      type: 'pov',
+      title: 'My Minimalist Morning Routine',
+      description: 'How I create calm in the chaos',
+      creator: {
+        id: 'creator_d1',
+        name: 'Sarah Chen',
+        avatar: 'https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg',
+        isVerified: true,
+        tasteRank: 8.7
+      },
+      media: {
+        type: 'image' as const,
+        thumbnailUrl: 'https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg'
+      },
+      engagement: {
+        views: 12543,
+        likes: 3421,
+        comments: 289,
+        clones: 89,
+        saves: 567,
+        shares: 156
+      },
+      metadata: {
+        timestamp: new Date().toISOString(),
+        isTrending: true,
+        isFeatured: false,
+        isSponsored: false,
+        isCloneable: true
+      }
+    },
+    {
+      id: 'discovery_shoppable_1',
+      type: 'shoppable',
+      title: 'Sustainable Fashion Essentials',
+      description: 'Building an eco-conscious wardrobe',
+      creator: {
+        id: 'creator_d2',
+        name: 'Emma Rodriguez',
+        avatar: 'https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg',
+        isVerified: true,
+        tasteRank: 9.2
+      },
+      media: {
+        type: 'image' as const,
+        thumbnailUrl: 'https://images.pexels.com/photos/1631677/pexels-photo-1631677.jpeg'
+      },
+      engagement: {
+        views: 18234,
+        likes: 5234,
+        comments: 412,
+        clones: 156,
+        saves: 892,
+        shares: 234
+      },
+      commerce: {
+        productCount: 2,
+        priceRange: { min: 45.00, max: 98.00 },
+        hasAffiliate: true
+      },
+      metadata: {
+        timestamp: new Date().toISOString(),
+        isTrending: true,
+        isFeatured: false,
+        isSponsored: false,
+        isCloneable: true
+      }
+    },
+    {
+      id: 'discovery_clone_1',
+      type: 'clone',
+      title: 'Urban Street Culture Vibes',
+      description: 'My take on street style',
+      creator: {
+        id: 'creator_d3',
+        name: 'Marcus Johnson',
+        avatar: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg',
+        isVerified: true,
+        tasteRank: 7.8
+      },
+      media: {
+        type: 'image' as const,
+        thumbnailUrl: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg'
+      },
+      engagement: {
+        views: 15678,
+        likes: 4567,
+        comments: 356,
+        clones: 234,
+        saves: 678,
+        shares: 189
+      },
+      metadata: {
+        timestamp: new Date().toISOString(),
+        isTrending: true,
+        isFeatured: false,
+        isSponsored: false,
+        isCloneable: true,
+        cloneType: 'outfit',
+        cloneCount: 234
+      }
+    },
+    {
+      id: 'discovery_event_1',
+      type: 'event',
+      title: 'Wellness Workshop: Mindful Living',
+      description: 'Join us for a transformative experience',
+      creator: {
+        id: 'creator_d4',
+        name: 'Aisha Patel',
+        avatar: 'https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg',
+        isVerified: true,
+        tasteRank: 8.5
+      },
+      media: {
+        type: 'image' as const,
+        thumbnailUrl: 'https://images.pexels.com/photos/1346155/pexels-photo-1346155.jpeg'
+      },
+      engagement: {
+        views: 9876,
+        likes: 2891,
+        comments: 178,
+        clones: 0,
+        saves: 456,
+        shares: 92
+      },
+      metadata: {
+        timestamp: new Date().toISOString(),
+        location: 'Zen Garden Studio, Brooklyn',
+        isTrending: false,
+        isFeatured: false,
+        isSponsored: false,
+        isCloneable: false
+      }
+    },
+    {
+      id: 'discovery_review_1',
+      type: 'review',
+      title: 'Tech Innovation Hub Review',
+      description: 'My experience at the future of technology',
+      creator: {
+        id: 'creator_d5',
+        name: 'David Kim',
+        avatar: 'https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg',
+        isVerified: true,
+        tasteRank: 9.0
+      },
+      media: {
+        type: 'image' as const,
+        thumbnailUrl: 'https://images.pexels.com/photos/1449791/pexels-photo-1449791.jpeg'
+      },
+      engagement: {
+        views: 21234,
+        likes: 6123,
+        comments: 492,
+        clones: 0,
+        saves: 876,
+        shares: 289
+      },
+      metadata: {
+        timestamp: new Date().toISOString(),
+        location: 'San Francisco, CA',
+        isTrending: true,
+        isFeatured: true,
+        isSponsored: false,
+        isCloneable: false
+      }
+    },
+    {
+      id: 'discovery_travel_1',
+      type: 'travel',
+      title: 'Hidden Gems of Tokyo',
+      description: 'Off the beaten path adventures',
+      creator: {
+        id: 'creator_d6',
+        name: 'Yuki Tanaka',
+        avatar: 'https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg',
+        isVerified: true,
+        tasteRank: 8.9
+      },
+      media: {
+        type: 'image' as const,
+        thumbnailUrl: 'https://images.pexels.com/photos/1450353/pexels-photo-1450353.jpeg'
+      },
+      engagement: {
+        views: 28456,
+        likes: 8234,
+        comments: 567,
+        clones: 123,
+        saves: 1234,
+        shares: 432
+      },
+      metadata: {
+        timestamp: new Date().toISOString(),
+        location: 'Tokyo, Japan',
+        isTrending: true,
+        isFeatured: true,
+        isSponsored: false,
+        isCloneable: true
+      }
+    }
+  ]);
+
+  const handleRefresh = async () => {
+    setFeedAnimationKey(prev => prev + 1);
+  };
+
+  const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    if (e.currentTarget.scrollTop > 100) {
+      setShowScrollHint(false);
+    }
+  };
+
+  const handleSwipeRight = (itemId: string) => {
+    trackInteraction('swipe', 'content', 'like', { itemId });
+  };
+
+  const handleSwipeLeft = (itemId: string) => {
+    trackInteraction('swipe', 'content', 'pass', { itemId });
+  };
+
+  const handleDoubleTap = (itemId: string) => {
+    trackInteraction('double_tap', 'content', 'like', { itemId });
+  };
+
+  const handleModeSelect = (options: any) => {
+    setShowDiscoveryModes(false);
+    setFeedAnimationKey(prev => prev + 1);
+  };
+
+  const handleSearchResult = (result: any) => {
+    console.log('Search result clicked:', result);
+    trackInteraction('global_search_result', result.type, 'view', { resultId: result.id });
+  };
+
+  return (
+    <div className="min-h-screen bg-white dark:bg-gray-950">
+      {/* Search Header */}
+      <SearchHeader onResultClick={handleSearchResult} onPageChange={onPageChange} />
+
+      {/* Ambient Background Elements */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-gray-50 dark:bg-gray-900 rounded-full mix-blend-multiply filter blur-3xl opacity-20 gentle-pulse"></div>
+        <div className="absolute bottom-1/3 left-1/4 w-80 h-80 bg-gray-100 dark:bg-gray-800 rounded-full mix-blend-multiply filter blur-3xl opacity-15 gentle-pulse" style={{ animationDelay: '3s' }}></div>
+      </div>
+
+      {/* Scrollable Content Container */}
+      <div className="h-screen overflow-y-auto pt-20" onScroll={handleScroll}>
+
+        {/* Scroll Hint */}
+        {showScrollHint && (
+          <div className="fixed bottom-40 left-1/2 transform -translate-x-1/2 z-30 premium-float">
+            <div className="glass-apple text-gray-900 dark:text-white px-6 py-4 rounded-apple-xl text-apple-body font-bold flex items-center space-x-3 shadow-tesla">
+              <span>Scroll to discover</span>
+              <ChevronDown className="w-5 h-5" />
+            </div>
+          </div>
+        )}
+
+        {/* Main Discovery Content */}
+        <PullToRefresh onRefresh={handleRefresh}>
+          <div className="pb-32 relative z-10 pt-20">
+            {/* Flex Container for Main Feed + Sidebar */}
+            <div className="max-w-7xl mx-auto px-4 py-8 flex gap-6">
+
+              {/* Main Feed Column */}
+              <div className="flex-1 max-w-2xl">
+
+              {/* POV Stories Section */}
+              <div className="mb-8 -mx-4">
+                <POVStories compact={true} />
+              </div>
+
+              {/* Action Buttons */}
+              <div className="mb-8 space-y-4 scale-in">
+                {/* Taste Feeds Button */}
+                <button
+                  onClick={() => onPageChange?.('feeds')}
+                  className="w-full flex items-center justify-between bg-gradient-to-r from-purple-500 to-blue-500 text-white px-6 py-4 rounded-xl hover:shadow-lg transition-all duration-300 transform hover:scale-[1.02] shadow-tesla"
+                >
+                  <div className="flex items-center space-x-3">
+                    <Globe className="w-6 h-6" />
+                    <div className="text-left">
+                      <div className="font-bold text-lg">Taste Feeds</div>
+                      <div className="text-xs opacity-90">14 curated category channels</div>
+                    </div>
+                  </div>
+                  <ArrowRight className="w-5 h-5" />
+                </button>
+
+                {/* AI Discovery Button */}
+                <button
+                  onClick={() => setShowAIEngine(true)}
+                  className="w-full flex items-center justify-center space-x-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white px-6 py-4 rounded-xl hover:shadow-lg transition-all duration-300 transform hover:scale-[1.02] shadow-tesla"
+                >
+                  <Brain className="w-6 h-6" />
+                  <span className="font-bold text-lg">AI-Powered Discovery</span>
+                </button>
+
+                {/* Discovery Modes Button */}
+                <button
+                  onClick={() => setShowDiscoveryModes(true)}
+                  className="w-full flex items-center justify-center space-x-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white px-6 py-4 rounded-xl hover:shadow-lg transition-all duration-300 transform hover:scale-[1.02] shadow-tesla"
+                >
+                  <Sliders className="w-6 h-6" />
+                  <span className="font-bold text-lg">Discovery Modes</span>
+                </button>
+              </div>
+
+              {/* Filter Tabs */}
+              <div className="mb-8 premium-card p-2 flex space-x-2 overflow-x-auto scrollbar-hide">
+                {[
+                  { id: 'all', label: 'All', icon: Sparkles },
+                  { id: 'trending', label: 'Trending', icon: TrendingUp },
+                  { id: 'people', label: 'People', icon: Users },
+                  { id: 'cultural', label: 'Cultural', icon: Globe }
+                ].map((filter) => {
+                  const FilterIcon = filter.icon;
+                  const isActive = activeFilter === filter.id;
+
+                  return (
+                    <button
+                      key={filter.id}
+                      onClick={() => setActiveFilter(filter.id as any)}
+                      className={`flex items-center space-x-2 px-6 py-3 rounded-apple-xl tesla-transition font-bold whitespace-nowrap ${
+                        isActive
+                          ? 'bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-lg'
+                          : 'bg-gray-50 text-gray-700 hover:bg-gray-100'
+                      }`}
+                    >
+                      <FilterIcon className="w-5 h-5" />
+                      <span>{filter.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Discovery Feed Content - Enhanced Cards */}
+              <div className="space-y-8 stagger-children" key={feedAnimationKey}>
+                {discoveryContent.map((item, index) => {
+                  const renderCard = () => {
+                    const handleClick = () => {
+                      trackInteraction('discovery_content', item.id, 'view', { type: item.type });
+                    };
+
+                    switch (item.type) {
+                      case 'pov':
+                        return <VerticalPOVCard item={item} onClick={handleClick} />;
+                      case 'shoppable':
+                        return <VerticalShoppableCard item={item} onClick={handleClick} />;
+                      case 'clone':
+                        return <VerticalCloneCard item={item} onClick={handleClick} />;
+                      case 'review':
+                        return <VerticalReviewCard item={item} onClick={handleClick} />;
+                      case 'event':
+                        return <EventCard data={item} onView={handleClick} />;
+                      case 'travel':
+                        return <TravelCard data={item} onView={handleClick} />;
+                      case 'conversation':
+                        return <VerticalConversationCard item={item} onClick={handleClick} />;
+                      case 'folder':
+                        return <VerticalFolderCard item={item} onClick={handleClick} />;
+                      default:
+                        return <VerticalPOVCard item={item} onClick={handleClick} />;
+                    }
+                  };
+
+                  return (
+                    <SwipeableCard
+                      key={item.id}
+                      onSwipeRight={() => handleSwipeRight(item.id)}
+                      onSwipeLeft={() => handleSwipeLeft(item.id)}
+                      onDoubleTap={() => handleDoubleTap(item.id)}
+                      className="fade-in-up gpu-accelerated"
+                      style={{ animationDelay: `${index * 200}ms` }}
+                    >
+                      <div className="tesla-transition hover-lift gpu-accelerated">
+                        {renderCard()}
+                      </div>
+                    </SwipeableCard>
+                  );
+                })}
+              </div>
+
+              {/* Load More */}
+              <div className="text-center py-12">
+                <button className="bg-gradient-to-r from-purple-600 via-purple-500 to-blue-600 text-white px-12 py-4 rounded-apple-2xl hover:from-purple-700 hover:to-blue-700 tesla-transition font-bold shadow-tesla hover:shadow-premium hover-scale flex items-center space-x-3 mx-auto relative overflow-hidden gradient-overlay">
+                  <span className="relative z-10 text-headline text-xl">Discover More</span>
+                  <ChevronDown className="w-6 h-6 relative z-10 drop-shadow-lg" />
+                </button>
+              </div>
+
+            </div>
+            {/* End of Main Feed Column */}
+
+            {/* Right Sidebar */}
+            <FeedSidebar feedId="discovery" />
+
+          </div>
+          {/* End of Flex Container */}
+          </div>
+        </PullToRefresh>
+      </div>
+
+      {/* Floating Action Menu */}
+      <div className="fixed bottom-36 right-6 z-50">
+        <FloatingActionMenu
+          onFacePin={() => {}}
+          onWardrobe={() => onPageChange?.('storefronts')}
+          onStyleAssist={() => setShowStyleAssistant(true)}
+          onLoop={() => onPageChange?.('loop')}
+          onPOVCamera={() => {}}
+          onLOOPRank={() => onPageChange?.('looprank')}
+        />
+      </div>
+
+      {/* Bottom Navigation */}
+      {onPageChange && (
+        <div className="fixed bottom-0 left-0 right-0 z-50 glass-nav border-t border-gray-100 shadow-premium backdrop-premium">
+          <Navigation
+            currentPage="discover"
+            onPageChange={onPageChange}
+          />
+        </div>
+      )}
+
+      {/* AI Recommendation Engine Modal */}
+      {showAIEngine && (
+        <AIRecommendationEngine
+          isOpen={showAIEngine}
+          onClose={() => setShowAIEngine(false)}
+          userId="user123"
+        />
+      )}
+
+      {/* Style Assistant Modal */}
+      {showStyleAssistant && (
+        <StyleAssistant
+          isOpen={showStyleAssistant}
+          onClose={() => setShowStyleAssistant(false)}
+        />
+      )}
+
+      {/* Discovery Modes Modal */}
+      {showDiscoveryModes && (
+        <div className="fixed inset-0 z-[100] bg-black bg-opacity-50 backdrop-blur-sm animate-fade-in">
+          <div className="absolute inset-0 overflow-y-auto">
+            <div className="min-h-screen px-4 py-8">
+              <div className="max-w-6xl mx-auto">
+                <div className="mb-4 flex justify-end">
+                  <button
+                    onClick={() => setShowDiscoveryModes(false)}
+                    className="w-12 h-12 rounded-full bg-white dark:bg-gray-800 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-700 tesla-transition shadow-lg"
+                  >
+                    <ChevronDown className="w-6 h-6 text-gray-700 dark:text-gray-300" />
+                  </button>
+                </div>
+                <DiscoveryModeSelector
+                  onModeSelect={handleModeSelect}
+                  currentMode="trending"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

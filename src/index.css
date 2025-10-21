@@ -1,0 +1,1574 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Apple-Level Design System */
+:root {
+  /* Apple Typography System */
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', system-ui, sans-serif;
+  --font-text: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+  --font-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+  
+  --letter-spacing-tighter: -0.05em;
+  --letter-spacing-tight: -0.025em;
+  --letter-spacing-normal: 0em;
+  --letter-spacing-wide: 0.025em;
+  --letter-spacing-wider: 0.05em;
+
+  /* Apple-Level Animations */
+  --ease-apple: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-tesla: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-premium: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Luxury Brand Color Palette - Gucci/Prada Inspired */
+  --luxury-white: #ffffff;
+  --luxury-off-white: #fafafa;
+  --luxury-cream: #f5f5f0;
+  --luxury-black: #000000;
+  --luxury-charcoal: #1a1a1a;
+  --luxury-gray-light: #e5e5e5;
+  --luxury-gray-mid: #999999;
+  --luxury-gray-dark: #4a4a4a;
+  --luxury-gold: #c9a961;
+  --luxury-gold-dark: #b8935a;
+  --luxury-accent: #c9a961;
+
+  /* Apple-Level Shadows */
+  --shadow-soft: 
+    0 1px 3px rgba(0, 0, 0, 0.01),
+    0 4px 8px rgba(0, 0, 0, 0.02),
+    0 8px 16px rgba(0, 0, 0, 0.03),
+    0 16px 32px rgba(0, 0, 0, 0.04),
+    0 32px 64px rgba(0, 0, 0, 0.05);
+  
+  --shadow-apple: 
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 2px 4px rgba(0, 0, 0, 0.04),
+    0 4px 8px rgba(0, 0, 0, 0.04),
+    0 8px 16px rgba(0, 0, 0, 0.04);
+    
+  --shadow-floating: 
+    0 8px 32px rgba(0, 0, 0, 0.06),
+    0 4px 16px rgba(0, 0, 0, 0.04),
+    0 2px 8px rgba(0, 0, 0, 0.02);
+
+  --shadow-tesla: 
+    0 12px 48px rgba(0, 0, 0, 0.08),
+    0 6px 24px rgba(0, 0, 0, 0.06),
+    0 3px 12px rgba(0, 0, 0, 0.04);
+
+  --shadow-premium: 
+    0 16px 64px rgba(0, 0, 0, 0.1),
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    0 4px 16px rgba(0, 0, 0, 0.06),
+    0 2px 8px rgba(0, 0, 0, 0.04);
+
+  /* Apple-Level Glass Morphism */
+  --glass-bg: rgba(255, 255, 255, 0.92);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --glass-shadow: 0 12px 48px rgba(0, 0, 0, 0.08);
+  --glass-backdrop: blur(60px);
+  --glass-highlight: rgba(255, 255, 255, 0.6);
+  
+  /* Apple-Level Blur Effects */
+  --blur-light: blur(20px);
+  --blur-medium: blur(40px);
+  --blur-heavy: blur(60px);
+  --blur-extreme: blur(80px);
+}
+
+/* Apple Typography Classes */
+.text-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-tighter);
+  line-height: 1.1;
+}
+
+.text-headline {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: 1.2;
+}
+
+.text-title {
+  font-family: var(--font-text);
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing-normal);
+  line-height: 1.3;
+}
+
+.text-body-premium {
+  font-family: var(--font-text);
+  font-weight: 400;
+  letter-spacing: var(--letter-spacing-normal);
+  line-height: 1.5;
+}
+
+.text-apple-body {
+  font-family: var(--font-text);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.47;
+  letter-spacing: var(--letter-spacing-normal);
+}
+
+.text-apple-caption {
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.38;
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+/* Tesla-Level Transitions */
+.tesla-transition {
+  transition: all 0.4s var(--ease-tesla);
+}
+
+.tesla-transition-fast {
+  transition: all 0.2s var(--ease-tesla);
+}
+
+.tesla-transition-slow {
+  transition: all 0.6s var(--ease-tesla);
+}
+
+/* Apple-Level Animations */
+@keyframes appleFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes appleSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(24px);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes appleGlow {
+  0%, 100% {
+    box-shadow: 0 0 32px rgba(0, 122, 255, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 48px rgba(0, 122, 255, 0.25);
+  }
+}
+
+@keyframes appleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes applePulse {
+  0%, 100% { 
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.85;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes appleScale {
+  0% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes gentlePulse {
+  0%, 100% { 
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  0% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes progress {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+/* Animation Classes */
+.fade-in-up {
+  animation: fadeInUp 0.8s var(--ease-tesla) forwards;
+}
+
+.scale-in {
+  animation: scaleIn 0.6s var(--ease-tesla) forwards;
+}
+
+.gentle-pulse {
+  animation: gentlePulse 4s ease-in-out infinite;
+}
+
+.apple-pulse {
+  animation: applePulse 2s ease-in-out infinite;
+}
+
+.premium-float {
+  animation: appleFloat 3s ease-in-out infinite;
+}
+
+.premium-fade-in {
+  animation: appleFadeIn 0.8s var(--ease-tesla) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s var(--ease-tesla) forwards;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient 3s ease infinite;
+}
+
+.animate-progress {
+  animation: progress 5s linear forwards;
+}
+
+/* Stagger Children Animation */
+.stagger-children > * {
+  opacity: 0;
+  animation: appleFadeIn 0.8s var(--ease-tesla) forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0.08s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.16s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.24s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.32s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.4s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.48s; }
+.stagger-children > *:nth-child(7) { animation-delay: 0.56s; }
+.stagger-children > *:nth-child(8) { animation-delay: 0.64s; }
+
+/* Apple-Level Interactive States */
+.interactive-apple {
+  cursor: pointer;
+  transition: all 0.3s var(--ease-apple);
+  position: relative;
+  overflow: hidden;
+}
+
+.interactive-apple::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle, rgba(0, 122, 255, 0.1) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  transition: all 0.4s var(--ease-apple);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.interactive-apple:hover::after {
+  width: 300px;
+  height: 300px;
+}
+
+.interactive-apple:hover {
+  transform: scale(1.02) translateY(-2px);
+}
+
+.interactive-apple:active {
+  transform: scale(0.98);
+  transition-duration: 0.1s;
+}
+
+/* Apple-Level Glass Surfaces */
+.glass-apple {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(60px);
+  -webkit-backdrop-filter: blur(60px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 24px;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.06),
+    0 4px 16px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition: all 0.4s var(--ease-apple);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-apple::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.1) 0%, 
+    transparent 50%, 
+    rgba(255, 255, 255, 0.1) 100%);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-apple);
+  pointer-events: none;
+}
+
+.glass-apple:hover {
+  transform: translateY(-4px) scale(1.005);
+  box-shadow: 
+    0 16px 48px rgba(0, 0, 0, 0.08),
+    0 8px 24px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.glass-apple:hover::before {
+  opacity: 1;
+}
+
+/* Premium Glass Navigation */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(60px);
+  -webkit-backdrop-filter: blur(60px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.04),
+    0 4px 16px rgba(0, 0, 0, 0.02),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.dark .glass-nav {
+  background: rgba(17, 24, 39, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 4px 16px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Premium Card System */
+.card-apple {
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  border-radius: 20px;
+  box-shadow: var(--shadow-apple);
+  transition: all 0.3s var(--ease-apple);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-apple::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-apple);
+}
+
+.card-apple:hover {
+  background: rgba(255, 255, 255, 1);
+  border-color: rgba(0, 0, 0, 0.08);
+  transform: scale(1.02) translateY(-2px);
+  box-shadow: 
+    0 2px 6px rgba(0, 0, 0, 0.04),
+    0 8px 24px rgba(0, 0, 0, 0.06),
+    0 16px 48px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.card-apple:hover::before {
+  opacity: 1;
+}
+
+.card-apple:active {
+  transform: scale(0.98) translateY(0);
+  transition-duration: 0.1s;
+}
+
+/* Premium Card Variants */
+.premium-card {
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 28px;
+  box-shadow: var(--shadow-premium);
+  transition: all 0.4s var(--ease-premium);
+  position: relative;
+  overflow: hidden;
+}
+
+.premium-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.1) 0%, 
+    transparent 30%, 
+    rgba(255, 255, 255, 0.1) 100%);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-premium);
+  pointer-events: none;
+}
+
+.premium-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 
+    0 24px 80px rgba(0, 0, 0, 0.12),
+    0 12px 40px rgba(0, 0, 0, 0.08),
+    0 6px 20px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  background: rgba(255, 255, 255, 1);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.premium-card:hover::after {
+  opacity: 1;
+}
+
+/* Glass Card System */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-backdrop);
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: var(--glass-shadow);
+  transition: all 0.4s var(--ease-tesla);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--glass-highlight);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-tesla);
+}
+
+.glass-card:hover {
+  transform: translateY(-4px) scale(1.005);
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 
+    0 16px 64px rgba(0, 0, 0, 0.1),
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.glass-card:hover::before {
+  opacity: 1;
+}
+
+/* Glass Morphism Utility */
+.glass-morphism {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Apple-Level Interactive Elements */
+.apple-hover {
+  transition: all 0.3s var(--ease-apple);
+  cursor: pointer;
+}
+
+.apple-hover:hover {
+  transform: scale(1.05) translateY(-2px);
+}
+
+.apple-hover:active {
+  transform: scale(0.95);
+  transition-duration: 0.1s;
+}
+
+/* Premium Interactive States */
+.premium-interactive {
+  transition: all 0.4s var(--ease-premium);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.premium-interactive::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle, rgba(175, 82, 222, 0.1) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  transition: all 0.6s var(--ease-premium);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.premium-interactive:hover::before {
+  width: 400px;
+  height: 400px;
+}
+
+.premium-interactive:hover {
+  transform: scale(1.02) translateY(-4px);
+}
+
+.premium-interactive:active {
+  transform: scale(0.98);
+  transition-duration: 0.15s;
+}
+
+/* Hover Effects */
+.hover-lift {
+  transition: all 0.4s var(--ease-tesla);
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: var(--shadow-tesla);
+}
+
+.hover-scale {
+  transition: all 0.3s var(--ease-apple);
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+.hover-scale:active {
+  transform: scale(0.95);
+  transition-duration: 0.1s;
+}
+
+/* Touch Target Optimization */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Smooth Scrolling */
+.smooth-scroll {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* GPU Acceleration */
+.gpu-accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Premium Shadow System */
+.shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+.shadow-apple {
+  box-shadow: var(--shadow-apple);
+}
+
+.shadow-floating {
+  box-shadow: var(--shadow-floating);
+}
+
+.shadow-tesla {
+  box-shadow: var(--shadow-tesla);
+}
+
+.shadow-premium {
+  box-shadow: var(--shadow-premium);
+}
+
+.shadow-medium {
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.06),
+    0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* Premium Button System */
+.btn-apple {
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  padding: 12px 24px;
+  transition: all 0.3s var(--ease-apple);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-apple::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-apple);
+}
+
+.btn-apple:hover {
+  background: rgba(0, 0, 0, 0.08);
+  border-color: rgba(0, 0, 0, 0.12);
+  transform: scale(1.02) translateY(-2px);
+  box-shadow: 
+    0 2px 6px rgba(0, 0, 0, 0.04),
+    0 8px 24px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.btn-apple:hover::before {
+  opacity: 1;
+}
+
+.btn-apple:active {
+  transform: scale(0.98) translateY(0);
+  transition-duration: 0.1s;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+/* Premium Gradient Buttons */
+.btn-premium {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 20px;
+  color: white;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  padding: 16px 32px;
+  box-shadow: 
+    0 8px 32px rgba(102, 126, 234, 0.3),
+    0 4px 16px rgba(102, 126, 234, 0.2);
+  transition: all 0.4s var(--ease-tesla);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-premium::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-tesla);
+}
+
+.btn-premium:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 
+    0 16px 48px rgba(102, 126, 234, 0.4),
+    0 8px 24px rgba(102, 126, 234, 0.3),
+    0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+.btn-premium:hover::before {
+  opacity: 1;
+}
+
+.btn-premium:active {
+  transform: translateY(-2px) scale(0.98);
+  transition-duration: 0.15s;
+}
+
+/* Apple-Level Form Elements */
+.input-apple {
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  padding: 16px 20px;
+  transition: all 0.3s var(--ease-apple);
+  width: 100%;
+}
+
+.input-apple:focus {
+  outline: none;
+  background: rgba(0, 0, 0, 0.02);
+  border-color: var(--premium-blue);
+  box-shadow: 
+    0 0 0 4px rgba(0, 122, 255, 0.1),
+    0 2px 8px rgba(0, 0, 0, 0.04);
+  transform: scale(1.01);
+}
+
+.input-apple::placeholder {
+  color: rgba(0, 0, 0, 0.4);
+  font-weight: 400;
+}
+
+/* Premium Range Slider */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.08);
+  outline: none;
+  transition: all 0.3s var(--ease-apple);
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  cursor: pointer;
+  box-shadow: 
+    0 4px 12px rgba(102, 126, 234, 0.3),
+    0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s var(--ease-apple);
+}
+
+.slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 
+    0 6px 16px rgba(102, 126, 234, 0.4),
+    0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  cursor: pointer;
+  border: none;
+  box-shadow: 
+    0 4px 12px rgba(102, 126, 234, 0.3),
+    0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s var(--ease-apple);
+}
+
+/* Apple-Level Loading States */
+.loading-apple {
+  background: linear-gradient(90deg, 
+    rgba(0, 0, 0, 0.04) 25%, 
+    rgba(0, 0, 0, 0.08) 50%, 
+    rgba(0, 0, 0, 0.04) 75%);
+  background-size: 200% 100%;
+  animation: appleShimmer 2s infinite;
+  border-radius: 12px;
+}
+
+@keyframes appleShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Premium Status Indicators */
+.status-online {
+  background: var(--premium-green);
+  box-shadow: 0 0 0 3px rgba(48, 209, 88, 0.2);
+  animation: applePulse 2s infinite;
+}
+
+.status-busy {
+  background: var(--premium-orange);
+  box-shadow: 0 0 0 3px rgba(255, 149, 0, 0.2);
+}
+
+.status-offline {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Apple-Level Notification System */
+.notification-apple {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-backdrop);
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-floating);
+  padding: 16px 20px;
+  animation: appleSlideIn 0.5s var(--ease-apple);
+}
+
+/* Premium Badge System */
+.badge-premium {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-family: var(--font-text);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing-wide);
+  padding: 6px 12px;
+  border-radius: 12px;
+  box-shadow: 
+    0 2px 8px rgba(102, 126, 234, 0.3),
+    0 1px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s var(--ease-apple);
+}
+
+.badge-premium:hover {
+  transform: scale(1.05);
+  box-shadow: 
+    0 4px 12px rgba(102, 126, 234, 0.4),
+    0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Apple-Level Progress Bars */
+.progress-apple {
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  height: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-apple::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 8px;
+  transition: width 0.6s var(--ease-tesla);
+  box-shadow: 
+    0 2px 8px rgba(102, 126, 234, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Apple-Level Dividers */
+.divider-apple {
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(0, 0, 0, 0.08), 
+    transparent);
+  margin: 24px 0;
+}
+
+/* Premium Backdrop Blur */
+.backdrop-premium {
+  backdrop-filter: blur(60px) saturate(180%);
+  -webkit-backdrop-filter: blur(60px) saturate(180%);
+}
+
+/* Apple-Level Focus States */
+.focus-apple:focus {
+  outline: none;
+  box-shadow: 
+    0 0 0 4px rgba(0, 122, 255, 0.15),
+    0 2px 8px rgba(0, 0, 0, 0.04);
+  border-color: var(--premium-blue);
+}
+
+/* Premium Gradient Overlays */
+.gradient-overlay {
+  position: relative;
+  overflow: hidden;
+}
+
+.gradient-overlay::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.1) 0%, 
+    transparent 50%, 
+    rgba(255, 255, 255, 0.1) 100%);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-tesla);
+  pointer-events: none;
+}
+
+.gradient-overlay:hover::after {
+  opacity: 1;
+}
+
+/* Apple-Level Text Selection */
+::selection {
+  background: rgba(0, 122, 255, 0.2);
+  color: inherit;
+}
+
+::-moz-selection {
+  background: rgba(0, 122, 255, 0.2);
+  color: inherit;
+}
+
+/* Premium Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  transition: background 0.3s var(--ease-apple);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Apple-Level Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Premium Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --premium-white: #000000;
+    --premium-gray: #1c1c1e;
+    --premium-gray-light: #2c2c2e;
+    --premium-gray-dark: #f2f2f7;
+  }
+  
+  .card-apple {
+    background: rgba(28, 28, 30, 0.98);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+  
+  .glass-card {
+    background: rgba(28, 28, 30, 0.9);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Apple-Level Responsive Design */
+@media (max-width: 768px) {
+  .card-apple {
+    border-radius: 16px;
+    padding: 16px;
+  }
+  
+  .premium-card {
+    border-radius: 20px;
+    padding: 20px;
+  }
+  
+  .glass-card {
+    border-radius: 20px;
+  }
+  
+  .btn-apple {
+    font-size: 16px;
+    padding: 12px 20px;
+  }
+  
+  .text-display {
+    font-size: 28px;
+  }
+  
+  .text-headline {
+    font-size: 22px;
+  }
+}
+
+/* High-DPI Display Optimization */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .card-apple,
+  .premium-card,
+  .glass-card {
+    border-width: 0.5px;
+  }
+}
+
+/* Apple-Level Performance Optimizations */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+.will-change-auto {
+  will-change: auto;
+}
+
+/* Premium Layout Utilities */
+.container-premium {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.grid-premium {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.flex-premium {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Apple-Level Spacing System */
+.space-apple-xs { gap: 4px; }
+.space-apple-sm { gap: 8px; }
+.space-apple-md { gap: 16px; }
+.space-apple-lg { gap: 24px; }
+.space-apple-xl { gap: 32px; }
+.space-apple-2xl { gap: 48px; }
+
+/* Premium Border Radius System */
+.rounded-apple-sm { border-radius: 8px; }
+.rounded-apple-md { border-radius: 12px; }
+.rounded-apple-lg { border-radius: 16px; }
+.rounded-apple-xl { border-radius: 20px; }
+.rounded-apple-2xl { border-radius: 24px; }
+.rounded-apple-3xl { border-radius: 28px; }
+
+/* Apple-Level Z-Index System */
+.z-apple-dropdown { z-index: 1000; }
+.z-apple-sticky { z-index: 1020; }
+.z-apple-fixed { z-index: 1030; }
+.z-apple-modal-backdrop { z-index: 1040; }
+.z-apple-modal { z-index: 1050; }
+.z-apple-popover { z-index: 1060; }
+.z-apple-tooltip { z-index: 1070; }
+.z-apple-toast { z-index: 1080; }
+
+/* Premium Interactive Feedback */
+.interactive {
+  transition: all 0.3s var(--ease-apple);
+  cursor: pointer;
+}
+
+.interactive:hover {
+  transform: scale(1.02);
+}
+
+.interactive:active {
+  transform: scale(0.98);
+  transition-duration: 0.1s;
+}
+
+/* Apple-Level Micro-Interactions */
+.micro-bounce {
+  animation: appleBounce 0.6s var(--ease-spring);
+}
+
+@keyframes appleBounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  40%, 43% {
+    transform: translate3d(0, -8px, 0);
+  }
+  70% {
+    transform: translate3d(0, -4px, 0);
+  }
+  90% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+/* Premium Success States */
+.success-apple {
+  background: linear-gradient(135deg, #30d158 0%, #28a745 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow: 
+    0 8px 32px rgba(48, 209, 88, 0.3),
+    0 4px 16px rgba(48, 209, 88, 0.2);
+  animation: appleScale 0.5s var(--ease-tesla);
+}
+
+/* Premium Error States */
+.error-apple {
+  background: linear-gradient(135deg, #ff3b30 0%, #dc3545 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow: 
+    0 8px 32px rgba(255, 59, 48, 0.3),
+    0 4px 16px rgba(255, 59, 48, 0.2);
+  animation: appleScale 0.5s var(--ease-tesla);
+}
+
+/* Apple-Level Skeleton Loading */
+.skeleton-apple {
+  background: linear-gradient(90deg, 
+    rgba(0, 0, 0, 0.04) 25%, 
+    rgba(0, 0, 0, 0.08) 50%, 
+    rgba(0, 0, 0, 0.04) 75%);
+  background-size: 200% 100%;
+  animation: appleShimmer 2s infinite;
+  border-radius: 12px;
+}
+
+/* Premium Utility Classes */
+.text-premium {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+.bg-premium {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.border-premium {
+  border: 1px solid rgba(102, 126, 234, 0.2);
+}
+
+/* Apple-Level Print Styles */
+@media print {
+  .card-apple,
+  .premium-card,
+  .glass-card {
+    box-shadow: none;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .btn-apple,
+  .btn-premium {
+    background: rgba(0, 0, 0, 0.1) !important;
+    color: black !important;
+  }
+}
+
+/* Luxury Brand Theme - Global Defaults */
+body {
+  background: var(--luxury-off-white);
+  color: var(--luxury-black);
+  font-family: var(--font-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Luxury Brand Component Overrides */
+.bg-gradient-to-br,
+.bg-gradient-to-r,
+.bg-gradient-to-l,
+.bg-gradient-to-t,
+.bg-gradient-to-b {
+  background: var(--luxury-off-white) !important;
+}
+
+/* Luxury Button System - Override All Colorful Buttons */
+button,
+.btn,
+[role="button"] {
+  transition: all 0.3s var(--ease-premium);
+}
+
+/* Luxury Primary Button - Black on White */
+.btn-primary,
+button.bg-blue-500,
+button.bg-purple-500,
+button.bg-gradient-to-r {
+  background: var(--luxury-black) !important;
+  color: var(--luxury-white) !important;
+  border: none !important;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.btn-primary:hover,
+button.bg-blue-500:hover,
+button.bg-purple-500:hover {
+  background: var(--luxury-charcoal) !important;
+}
+
+/* Luxury Secondary Button - Subtle Border */
+.btn-secondary {
+  background: var(--luxury-white) !important;
+  color: var(--luxury-black) !important;
+  border: 1px solid var(--luxury-gray-light) !important;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.btn-secondary:hover {
+  background: var(--luxury-cream) !important;
+  border-color: var(--luxury-gray-mid) !important;
+}
+
+/* Luxury Card System - White with Subtle Borders */
+.card,
+.rounded-xl,
+.rounded-2xl {
+  background: var(--luxury-white);
+  border: 1px solid var(--luxury-gray-light);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* Luxury Input Fields */
+input,
+textarea,
+select {
+  background: var(--luxury-white) !important;
+  border: 1px solid var(--luxury-gray-light) !important;
+  color: var(--luxury-black) !important;
+  font-weight: 400;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--luxury-black) !important;
+  background: var(--luxury-white) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--luxury-gray-mid) !important;
+  font-weight: 300;
+}
+
+/* Luxury Badge System - Subtle Gray or Gold */
+.badge,
+span.bg-blue-500,
+span.bg-purple-500,
+span.bg-green-500,
+div.bg-blue-500\\/20,
+div.bg-purple-500\\/20 {
+  background: var(--luxury-black) !important;
+  color: var(--luxury-white) !important;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  font-size: 0.75rem;
+}
+
+/* Luxury Icon Colors - Black or Gray */
+svg,
+.lucide {
+  color: var(--luxury-black);
+}
+
+/* Luxury Link System */
+a {
+  color: var(--luxury-black);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--luxury-gold);
+}
+
+/* Luxury Progress Bars */
+.progress-bar,
+[role="progressbar"] {
+  background: var(--luxury-gray-light) !important;
+}
+
+.progress-bar > div,
+[role="progressbar"] > div {
+  background: var(--luxury-black) !important;
+}
+
+/* Luxury Toggle Switches */
+input[type="checkbox"]:checked {
+  background: var(--luxury-black) !important;
+}
+
+/* Luxury Dividers */
+hr,
+.border-t,
+.border-b,
+.border-l,
+.border-r {
+  border-color: var(--luxury-gray-light) !important;
+}
+
+/* Luxury Modal/Overlay System */
+.modal,
+.overlay,
+[role="dialog"] {
+  background: var(--luxury-white) !important;
+  border: 1px solid var(--luxury-gray-light) !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+/* Luxury Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--luxury-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--luxury-gray-mid);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--luxury-gray-dark);
+}
+
+/* Luxury Text Selection */
+::selection {
+  background: var(--luxury-gold);
+  color: var(--luxury-white);
+}
+
+::-moz-selection {
+  background: var(--luxury-gold);
+  color: var(--luxury-white);
+}
+
+/* Remove All Colorful Gradient Backgrounds */
+.from-blue-500,
+.to-purple-500,
+.from-blue-500,
+.to-purple-600,
+.from-purple-500,
+.to-blue-500,
+.bg-purple-600,
+.bg-blue-600,
+.text-purple-600,
+.text-blue-600 {
+  background: var(--luxury-black) !important;
+  color: var(--luxury-white) !important;
+}
+
+/* Luxury Brand Utility Classes */
+.luxury-bg {
+  background: var(--luxury-off-white);
+}
+
+.luxury-bg-white {
+  background: var(--luxury-white);
+}
+
+.luxury-bg-cream {
+  background: var(--luxury-cream);
+}
+
+.luxury-bg-black {
+  background: var(--luxury-black);
+}
+
+.luxury-text {
+  color: var(--luxury-black);
+}
+
+.luxury-text-gray {
+  color: var(--luxury-gray-dark);
+}
+
+.luxury-text-light {
+  color: var(--luxury-gray-mid);
+}
+
+.luxury-text-gold {
+  color: var(--luxury-gold);
+}
+
+.luxury-border {
+  border-color: var(--luxury-gray-light);
+}
+
+.luxury-border-dark {
+  border-color: var(--luxury-gray-mid);
+}
+
+/* Luxury Accent Elements */
+.luxury-accent-bar {
+  width: 60px;
+  height: 2px;
+  background: var(--luxury-gold);
+  margin: 24px 0;
+}
+
+.luxury-accent-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--luxury-gold);
+  border-radius: 50%;
+}
+
+/* Luxury Button Styles */
+.luxury-btn-primary {
+  background: var(--luxury-black);
+  color: var(--luxury-white);
+  padding: 14px 32px;
+  border-radius: 2px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 12px;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.luxury-btn-primary:hover {
+  background: var(--luxury-charcoal);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.luxury-btn-secondary {
+  background: transparent;
+  color: var(--luxury-black);
+  padding: 14px 32px;
+  border-radius: 2px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 12px;
+  transition: all 0.3s ease;
+  border: 1px solid var(--luxury-black);
+}
+
+.luxury-btn-secondary:hover {
+  background: var(--luxury-black);
+  color: var(--luxury-white);
+}
+
+.luxury-btn-gold {
+  background: var(--luxury-gold);
+  color: var(--luxury-white);
+  padding: 14px 32px;
+  border-radius: 2px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 12px;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.luxury-btn-gold:hover {
+  background: var(--luxury-gold-dark);
+}

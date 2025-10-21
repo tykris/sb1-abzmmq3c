@@ -1,0 +1,72 @@
+{
+  "template": "bolt-vite-react-ts",
+  "name": "POSEY",
+  "description": "Premium Social Commerce Platform",
+  "version": "1.0.0",
+  "framework": "react",
+  "buildTool": "vite",
+  "language": "typescript",
+  "styling": "tailwindcss",
+  "features": {
+    "supabase": true,
+    "authentication": true,
+    "database": true,
+    "realtime": false,
+    "storage": false
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "@supabase/supabase-js": "^2.58.0",
+    "framer-motion": "^12.23.22",
+    "lucide-react": "^0.344.0",
+    "tailwindcss": "^3.4.1"
+  },
+  "devDependencies": {
+    "vite": "^5.4.2",
+    "typescript": "^5.5.3",
+    "@vitejs/plugin-react": "^4.3.1"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint ."
+  },
+  "environment": {
+    "required": [
+      "VITE_SUPABASE_URL",
+      "VITE_SUPABASE_ANON_KEY"
+    ]
+  },
+  "pages": [
+    "HomePage",
+    "DiscoveryPage",
+    "TasteFeedsPage",
+    "TasteLabPage",
+    "ProfilePage",
+    "MarketplacePage",
+    "LOOPPage",
+    "LOOPRankPage",
+    "MainMenuPage",
+    "ComponentShowcasePage",
+    "ContentArchitecturePage",
+    "CulturalSensitivityPage",
+    "DeploymentStatusPage",
+    "FacePinPage",
+    "FeedPlusPage",
+    "POVMemoryPalacePage",
+    "ShoppableDemoPage",
+    "StorefrontManagementPage",
+    "WalletPage"
+  ],
+  "designSystem": {
+    "theme": "apple-inspired",
+    "animations": "tesla-smooth",
+    "effects": [
+      "glass-morphism",
+      "gpu-accelerated",
+      "premium-shadows"
+    ]
+  }
+}

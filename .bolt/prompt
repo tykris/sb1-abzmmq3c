@@ -1,0 +1,127 @@
+POSEY - Premium Social Commerce Platform
+
+A sophisticated social media platform combining cultural discovery, taste-based recommendations, AI-powered commerce, and memory-based content organization.
+
+## Core Features
+
+### Content & Discovery
+- Home Feed with premium animations and parallax effects
+- Discovery Page with AI-powered recommendations and discovery modes
+- Taste Feeds with 9+ personalized content categories (Fashion, Travel, Home Decor, Beauty, Food, etc.)
+- Immersive content viewer with full-screen POV experiences
+- Pull-to-refresh and swipe interactions
+
+### AI & Intelligence
+- TasteAI Engine for personalized recommendations
+- AI-powered quiz system for taste profiling
+- Smart menu that learns from user behavior
+- POV recommendation engine
+- Cultural sensitivity AI
+
+### Social & Community
+- LOOP Memory System for contextual content recall
+- LOOP Rank social scoring system
+- Face Pin for identity management
+- Clique system for community collaboration
+- Cultural ambassador program
+
+### Commerce & Shopping
+- Shopping integration with affiliate commerce
+- Multi-storefront management
+- Product tagging and recommendations
+- Universal checkout
+- Digital wallet and earnings tracking
+- Brand quality control system
+
+### Advanced Systems
+- Cultural sensitivity and validation
+- Global scaling infrastructure
+- Brand partnership dashboard
+- Revenue attribution tracking
+- Monetization tier system
+- Licensing marketplace
+
+## Tech Stack
+
+### Frontend
+- React 18 with TypeScript
+- Vite for build tooling and hot reload
+- Tailwind CSS for styling with custom design system
+- Framer Motion for animations
+- Lucide React for icons
+
+### Backend & Database
+- Supabase for backend infrastructure
+- PostgreSQL database with RLS
+- Real-time subscriptions (where needed)
+- Edge Functions for serverless compute
+
+### Design Philosophy
+- Apple-inspired premium aesthetics
+- Tesla-smooth transitions (300ms standard)
+- GPU-accelerated animations
+- Glass morphism effects
+- Responsive and mobile-first
+- Dark/Light/Auto theme support
+
+## Key Design Patterns
+
+### Animation Classes
+- `tesla-transition` - 300ms smooth transitions
+- `hover-lift` - Subtle elevation on hover
+- `scale-in` - Entry animations
+- `fade-in` - Opacity animations
+- `slide-up` - Bottom-up reveals
+
+### Components
+- Premium cards with glass effects
+- Floating action menus
+- Bottom navigation with theme toggle
+- Swipeable content cards
+- Modal overlays with backdrop blur
+
+### Color System
+- Neutral base (whites, grays)
+- Gradient accents (pink to purple, blue to cyan)
+- Context-specific colors for different feeds
+- High contrast for accessibility
+
+## All Pages (18 Total)
+1. HomePage - Main feed with premium effects
+2. DiscoveryPage - AI discovery and modes
+3. TasteFeedsPage - Category-specific feeds
+4. TasteLabPage - Quiz and preference analysis
+5. ProfilePage - User dashboard
+6. MarketplacePage - Commerce interface
+7. LOOPPage - Memory system interface
+8. LOOPRankPage - Social scoring
+9. MainMenuPage - Navigation hub
+10. ComponentShowcasePage - Component demonstrations
+11. ContentArchitecturePage - Content structure visualization
+12. CulturalSensitivityPage - Cultural validation tools
+13. DeploymentStatusPage - System status monitoring
+14. FacePinPage - Identity management
+15. FeedPlusPage - Enhanced feed experience
+16. POVMemoryPalacePage - Memory palace interface
+17. ShoppableDemoPage - Shopping demonstrations
+18. StorefrontManagementPage - Store management tools
+19. WalletPage - Digital wallet and earnings
+
+## Architecture
+
+### State Management
+- React Context for global state (AppContext, ThemeContext, EventContext)
+- Local state for component-specific data
+- Supabase for persistent data
+- Real-time subscriptions where needed
+
+### Performance
+- Code splitting with React.lazy
+- Manual chunks for vendor code (react, framer-motion, supabase, lucide)
+- Image optimization
+- Debounced interactions
+- Virtual scrolling for long lists
+
+## Environment Variables Required
+- VITE_SUPABASE_URL
+- VITE_SUPABASE_ANON_KEY
